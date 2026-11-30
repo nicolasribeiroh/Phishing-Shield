@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phishing Shield A3</title>
+  <style>
+    body {
+      width: 300px; margin: 0; padding: 1rem;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0a1122; color: #fff;
+      font-size: 1rem;
+    }
+    h1 { font-size: 1rem; margin: 0 0 0.25rem 0; }
+    .tag { font-size: 0.75rem; color: #00e5ff; letter-spacing: 1px; font-weight: bold; }
+    .card {
+      background: #111c36; border: 1px solid #233c6e;
+      border-radius: 8px; padding: 0.75rem; margin-top: 0.75rem;
+    }
+    .label { font-size: 0.75rem; color: #8c9bb9; }
+    .valor { font-size: 0.875rem; font-weight: bold; margin-top: 0.125rem; }
+    .endereco { font-size: 0.75rem; color: #c9d4e8; word-break: break-all; margin-top: 0.125rem; }
+    /* Corrigido: status OFFLINE agora tem #ff6b5e (contraste 6,05:1) */
+    #status-api.on  { color: #2ecc71; }
+    #status-api.off { color: #ff6b5e; }
+    button {
+      width: 100%; margin-top: 0.75rem; padding: 0.625rem;
+      background: #00e5ff; color: #0a1122; border: none;
+      border-radius: 6px; font-weight: bold; cursor: pointer;
+      font-size: 0.75rem;
+      min-height: 2.5rem;
+      outline-offset: 2px;
+    }
+    button:focus-visible {
+      outline: 3px solid #0a1122;
+    }
+    ul { padding-left: 1.125rem; font-size: 0.75rem; color: #c9d4e8; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="tag">PROJETO A3</div>
+  <h1>Phishing Shield</h1>
+
+  <div class="card">
+    <div class="label">Servidor de análise</div>
+    <div class="valor" id="status-api" role="status" aria-live="polite">verificando...</div>
+    <div class="label" style="margin-top:0.5rem">Endereço</div>
+    <div class="endereco" id="endereco-api"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Como usar</div>
+    <ul>
+      <li>Abra o Gmail</li>
+      <li>Clique em qualquer e-mail</li>
+      <li>O alerta aparece no topo da mensagem</li>
+      <li>Após um período sem uso, a primeira análise pode levar até 1 minuto</li>
+    </ul>
+  </div>
+
+  <button id="btn-testar">Testar conexão</button>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
