@@ -9,6 +9,7 @@
   ],
   "host_permissions": [
     "https://mail.google.com/*",
+    "https://phishing-shield.onrender.com/*",
     "http://localhost:9090/*"
   ],
   "action": {

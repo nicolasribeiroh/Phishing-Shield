@@ -13,13 +13,30 @@ Detector de phishing em e-mails do Gmail:
 - Internet apenas na primeira execucao (o Maven Wrapper baixa o Maven e as dependencias).
 - Google Chrome.
 
-## Como rodar (Windows)
+## Como rodar (nuvem - Render, sem executar nada no computador)
 
-1. De um duplo clique em `backend/rodar.cmd` e aguarde a mensagem `Started PhishingShieldApplication`.
-   Teste em: http://localhost:9090/api/analise/health
-2. Abra `chrome://extensions`, ative o **Modo do desenvolvedor**, clique em
+A API esta publicada em https://phishing-shield.onrender.com e a extensao ja aponta para ela
+(`extension/config.js`). O deploy e automatico a cada `git push` na branch `main`
+(configuracao em `render.yaml` na raiz do repositorio e `backend/Dockerfile`).
+
+1. Abra `chrome://extensions`, ative o **Modo do desenvolvedor**, clique em
    **Carregar sem compactacao** e selecione a pasta `extension`.
-3. Abra o Gmail e clique em um e-mail.
+2. Abra o Gmail e clique em um e-mail.
+
+No plano gratuito o Render desliga a API apos 15 minutos sem uso; o primeiro acesso depois
+disso leva cerca de 1 minuto. Antes de apresentar, abra
+https://phishing-shield.onrender.com/api/analise/health para "acordar" o servidor.
+
+Configuracao do servico no Render (ja definida em `render.yaml`): Language **Docker**,
+Root Directory `Phishing-Shield-final/Phishing-Shield/backend`, Health Check Path
+`/api/analise/health`, variavel `H2_CONSOLE=false`.
+
+## Como rodar localmente (opcional, Windows)
+
+1. Em `extension/config.js`, troque `PS_API_BASE` para `http://localhost:9090`.
+2. De um duplo clique em `backend/rodar.cmd` e aguarde a mensagem `Started PhishingShieldApplication`.
+   Teste em: http://localhost:9090/api/analise/health
+3. Recarregue a extensao em `chrome://extensions` e abra o Gmail.
 
 Em Linux/macOS: `cd backend && ./mvnw spring-boot:run`.
 
@@ -42,7 +59,7 @@ senha vazia) e chame `POST /api/dicionario/recarregar`; essas alteracoes se perd
 
 ## Mudar porta ou endereco da API
 
-- Porta: `server.port` em `backend/src/main/resources/application.properties` (padrao 9090).
+- Porta: variavel de ambiente `PORT` (padrao 9090), em `backend/src/main/resources/application.properties`.
 - Se mudar a porta/host, atualize `extension/config.js` e `host_permissions` em `extension/manifest.json`.
 
 ## Classificacao

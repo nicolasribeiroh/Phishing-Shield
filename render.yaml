@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: phishing-shield
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: Phishing-Shield-final/Phishing-Shield/backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/analise/health
+    autoDeploy: true
+    envVars:
+      - key: H2_CONSOLE
+        value: "false"
